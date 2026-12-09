@@ -1,18 +1,27 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
+import 'package:flame/extensions.dart';
 import 'package:flame/game.dart';
+import 'package:flame_forge2d/flame_forge2d.dart';
 
-class FootballGame extends FlameGame {
-  @override
-  Color backgroundColor() => const Color(0xFFFFFFFF);
+import '../actors/Ball.dart';
+import '../objects/Wall.dart';
+
+class FootballGame extends Forge2DGame {
 
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    camera.viewfinder.anchor = Anchor.center;
 
-    final ball = await loadSprite('assets/images/football.png');
+    camera.viewport.add(FpsTextComponent());
+    world.add(Ball(bType: BodyType.dynamic,restitution: 0.6));
+    world.add(Ball(initialPosition:Vector2(3, 0),bType: BodyType.dynamic,restitution: 0));
+    //world.add(Ball(initialPosition:Vector2(0, -3),bType: BodyType.dynamic,restitution: 0.));
+    world.addAll(createBoundaries());
+
+
+    /*final ball = await loadSprite('assets/images/football.png');
     world.add(
       SpriteComponent(
         sprite: ball,
@@ -20,6 +29,23 @@ class FootballGame extends FlameGame {
         size: Vector2.all(180),
         anchor: Anchor.center,
       ),
-    );
+    );*/
+
+    //
+  }
+
+  List<Component> createBoundaries() {
+    final visibleRect = camera.visibleWorldRect;
+    final topLeft = visibleRect.topLeft.toVector2();
+    final topRight = visibleRect.topRight.toVector2();
+    final bottomRight = visibleRect.bottomRight.toVector2();
+    final bottomLeft = visibleRect.bottomLeft.toVector2();
+
+    return [
+      Wall(topLeft, topRight),
+      Wall(topRight, bottomRight),
+      Wall(bottomLeft, bottomRight),
+      Wall(topLeft, bottomLeft),
+    ];
   }
 }
