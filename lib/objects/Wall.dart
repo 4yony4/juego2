@@ -20,5 +20,18 @@ class Wall extends BodyComponent with ContactCallbacks{
     return world.createBody(bodyDef)
       ..createShape(Segment(point1: start, point2: end), shapeDef);
   }
+
+  /// Mueve la pared a un nuevo segmento. La pared (el componente) es siempre
+  /// la misma; solo se sustituye su cuerpo fisico, y el viejo se destruye
+  /// aqui mismo para que no quede ningun cuerpo fantasma.
+  void mover(Vector2 nuevoStart, Vector2 nuevoEnd) {
+    start = nuevoStart;
+    end = nuevoEnd;
+    if (isLoaded) {
+      world.destroyBody(body);
+      body = createBody();
+    }
+    // Si aun no ha cargado, onLoad creara el cuerpo ya con start/end nuevos.
+  }
 }
 
