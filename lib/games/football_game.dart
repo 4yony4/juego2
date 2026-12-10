@@ -5,7 +5,7 @@ import 'package:flame/extensions.dart';
 import 'package:flame/game.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
 
-import '../actors/Ball.dart';
+import '../actors/bodies/BallB.dart';
 import '../objects/Wall.dart';
 
 class FootballGame extends Forge2DGame {
@@ -15,9 +15,9 @@ class FootballGame extends Forge2DGame {
     await super.onLoad();
 
     camera.viewport.add(FpsTextComponent());
-    world.add(Ball(bType: BodyType.dynamic,restitution: 0.6));
-    world.add(Ball(initialPosition:Vector2(3, 0),bType: BodyType.dynamic,restitution: 0));
-    //world.add(Ball(initialPosition:Vector2(0, -3),bType: BodyType.dynamic,restitution: 0.));
+    world.add(BallB(bType: BodyType.dynamic,restitution: 1));
+    //world.add(Ball(initialPosition:Vector2(3, 0),bType: BodyType.dynamic,restitution: 0));
+    world.add(BallB(initialPosition:Vector2(0, -3),bType: BodyType.dynamic,restitution: 1));
     world.addAll(createBoundaries());
 
 
@@ -42,10 +42,10 @@ class FootballGame extends Forge2DGame {
     final bottomLeft = visibleRect.bottomLeft.toVector2();
 
     return [
-      Wall(topLeft, topRight),
-      Wall(topRight, bottomRight),
-      Wall(bottomLeft, bottomRight),
-      Wall(topLeft, bottomLeft),
+      Wall(topLeft, topRight,"techo"),
+      Wall(topRight, bottomRight,"derecha"),
+      Wall(bottomLeft, bottomRight,"suelo"),
+      Wall(topLeft, bottomLeft,"izquierda"),
     ];
   }
 }
